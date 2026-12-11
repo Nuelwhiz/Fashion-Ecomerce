@@ -1,22 +1,26 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 const categories = [
   {
     title: "Senator Wears",
+    href: "/collections/senator-wears",
     description: "Refined silhouettes for every occasion.",
     image:
       "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1400&q=85",
   },
   {
     title: "Native Wears",
+    href: "/collections/native-wears",
     description: "Traditional influence, contemporary expression.",
     image:
       "https://images.unsplash.com/photo-1610652492500-ded49ceeb378?auto=format&fit=crop&w=1400&q=85",
   },
   {
     title: "Custom Designs",
+    href: "/custom",
     description: "Made around your style and personality.",
     image:
       "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1400&q=85",
@@ -41,7 +45,8 @@ export default function ShopCategories() {
         {/* Categories */}
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {categories.map((category) => (
-            <article
+            <Link
+              href={category.href}
               key={category.title}
               className="group relative overflow-hidden"
             >
@@ -77,7 +82,7 @@ export default function ShopCategories() {
                   </span>
                 </div>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>

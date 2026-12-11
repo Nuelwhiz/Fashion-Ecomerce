@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import Button from "../../Button/Button";
+import Link from "next/link";
 
 interface Props {
   title: string;
@@ -34,7 +34,12 @@ export default function CategoryCard({
             {title}
           </h3>
 
-          <Button>Shop Now</Button>
+          <Link
+            href="/collections"
+            className="inline-flex items-center justify-center rounded-full bg-[#C89B3C] px-6 py-3 text-sm font-semibold tracking-wide text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#b88b2d] hover:shadow-xl"
+          >
+            Shop Now
+          </Link>
         </div>
       </div>
     </motion.div>

@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
+import { useState } from "react";
 import Button from "../../Button/Button";
 import { useCartStore } from "@/store/cart-store";
 
@@ -19,9 +19,11 @@ export default function ProductCard({
   image,
 }: ProductProps) {
   const addToCart = useCartStore((state) => state.addToCart);
+  const [added, setAdded] = useState(false);
 
   const handleAddToCart = () => {
-    addToCart(id, name, price, 1);
+    addToCart(id, name, price, 1, image);
+    setAdded(true);
   };
 
   return (
@@ -31,11 +33,11 @@ export default function ProductCard({
       className="group overflow-hidden rounded-2xl bg-gray-200 shadow-sm hover:shadow-xl"
     >
       <div className="relative h-[360px] overflow-hidden">
-        <Image
+        <img
           src={image}
           alt={name}
-          fill
-          className="object-cover transition duration-700 group-hover:scale-110"
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-110"
         />
       </div>
 
@@ -52,7 +54,7 @@ export default function ProductCard({
           className="mt-5 w-full"
           onClick={handleAddToCart}
         >
-          Add to Cart
+          {added ? "Added to Cart" : "Add to Cart"}
         </Button>
       </div>
     </motion.div>

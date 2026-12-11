@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useCartStore } from "@/store/cart-store";
 
 export default function CheckoutPage() {
   const items = useCartStore((state) => state.items);
+  const router = useRouter();
+  const [formError, setFormError] = useState("");
 
   const [formData, setFormData] = useState({
     firstName: "",
@@ -52,19 +55,25 @@ export default function CheckoutPage() {
     } = formData;
 
     if (
-      !firstName ||
-      !lastName ||
-      !email ||
-      !phone ||
-      !address ||
-      !city ||
-      !state
+      !firstName.trim() ||
+      !lastName.trim() ||
+      !email.trim() ||
+      !phone.trim() ||
+      !address.trim() ||
+      !city.trim() ||
+      !state.trim()
     ) {
-      alert("Please complete all required fields.");
+      setFormError("Please complete all required fields.");
       return;
     }
 
-    window.location.href = "/payment";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setFormError("Enter a valid email address.");
+      return;
+    }
+
+    setFormError("");
+    router.push("/payment");
   };
 
   if (items.length === 0) {
@@ -391,6 +400,11 @@ export default function CheckoutPage() {
               >
                 Continue to Payment
               </button>
+              {formError && (
+                <p role="alert" className="mt-3 text-sm text-red-700">
+                  {formError}
+                </p>
+              )}
 
               {/* Back */}
               <Link

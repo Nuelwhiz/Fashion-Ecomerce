@@ -1,5 +1,11 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Storefront and catalog
+
+The storefront catalog is defined by the `Product` type and demo seed data in `data/product.ts`. The admin page at `/admin` supports creating, editing, featuring, hiding, and removing products. Product records are persisted in the browser with the `emifex-products-v1` Zustand store and are shared by the shop, collections, search, product detail, and home-page product sections. Product images are supplied as a URL or a path under `public/`.
+
+This is frontend-only demo persistence: browser changes do not sync across devices and the admin route is not authenticated. For production, connect the product-store actions to an API/repository using the existing product shape, add server-side admin authorization, and store uploaded image files in a media service. Contact, custom-design, newsletter, checkout, and payment screens are presentation/validation flows only; connect them to backend endpoints and a payment provider before accepting submissions or orders.
+
 ## Getting Started
 
 First, run the development server:

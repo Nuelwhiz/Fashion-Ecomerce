@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import Button from "../../Button/Button";
 import { values } from "./values";
+import Link from "next/link";
 
 export default function About() {
   return (
@@ -48,7 +48,7 @@ export default function About() {
           </h2>
 
           <p className="mt-6 text-gray-600 leading-8">
-            At EMIFEX, fashion is more than clothing—it's confidence,
+            At EMIFEX, fashion is more than clothing—it&apos;s confidence,
             craftsmanship, and individuality. Every outfit is thoughtfully
             designed to deliver elegance, comfort, and lasting quality.
           </p>
@@ -70,7 +70,12 @@ export default function About() {
             ))}
           </div>
 
-          <Button className="mt-10">Discover More</Button>
+          <Link
+            href="/collections"
+            className="mt-10 inline-flex items-center justify-center rounded-full bg-[#C89B3C] px-6 py-3 text-sm font-semibold tracking-wide text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#b88b2d] hover:shadow-xl"
+          >
+            Discover More
+          </Link>
         </motion.div>
       </div>
     </section>

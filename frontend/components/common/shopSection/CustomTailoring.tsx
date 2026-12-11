@@ -5,7 +5,7 @@ export default function CustomTailoring() {
   return (
     <section className="bg-white px-5 py-20 sm:px-8 lg:px-12 lg:py-28 ">
       <div className="mx-auto max-w-7xl">
-        <div className="relative min-h-130 overflow-hidde sm:min-h-145">
+        <div className="relative min-h-130 overflow-hidden sm:min-h-145">
           {/* Background Image */}
           <Image
             src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1800&q=85"

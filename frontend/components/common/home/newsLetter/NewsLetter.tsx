@@ -3,8 +3,17 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useState, type FormEvent } from "react";
 
 export default function Newsletter() {
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!event.currentTarget.reportValidity()) return;
+    setSubmitted(true);
+  };
+
   return (
     <section className="bg-[#111827] py-24">
       <div className="mx-auto max-w-4xl px-6 text-center">
@@ -28,9 +37,11 @@ export default function Newsletter() {
             inbox.
           </p>
 
-          <form className="mt-12 flex flex-col gap-4 sm:flex-row">
+          <form onSubmit={handleSubmit} className="mt-12 flex flex-col gap-4 sm:flex-row">
             <Input
               type="email"
+              name="email"
+              required
               placeholder="Enter your email address"
               className="h-14 rounded-full border-white/20 bg-white text-black placeholder:text-gray-500"
             />
@@ -42,6 +53,11 @@ export default function Newsletter() {
               Subscribe
             </Button>
           </form>
+          {submitted && (
+            <p role="status" className="mt-4 text-sm text-white">
+              Thanks for your interest. Connect the newsletter endpoint to save subscriptions.
+            </p>
+          )}
         </motion.div>
       </div>
     </section>

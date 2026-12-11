@@ -1,24 +1,18 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { products } from "@/data/product";
+import { useProductCatalog } from "@/store/product-store";
 import ScrollReveal from "@/components/common/scroll/ScrollReveal";
-
-const categories = [
-  "All",
-  "Senator Wears",
-  "Native Wears",
-  "Casual",
-];
 
 export default function ProductCatalogue() {
   const [category, setCategory] = useState("All");
   const [sort, setSort] = useState("featured");
+  const products = useProductCatalog();
+  const categories = ["All", ...new Set(products.map((product) => product.category))];
 
   const filteredProducts = useMemo(() => {
-    let result =
+    const result =
       category === "All"
         ? [...products]
         : products.filter((product) => product.category === category);
@@ -31,8 +25,10 @@ export default function ProductCatalogue() {
       result.sort((a, b) => b.price - a.price);
     }
 
-    return result;
-  }, [category, sort]);
+    return sort === "featured"
+      ? result.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)))
+      : result;
+  }, [category, products, sort]);
 
   return (
     <section className="bg-white px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
@@ -107,12 +103,11 @@ export default function ProductCatalogue() {
             <ScrollReveal key={product.id} delay={index * 0.08}>
               <article className="group">
                 <div className="relative aspect-3/4 overflow-hidden bg-zinc-100">
-                  <Image
+                  <img
                     src={product.image}
                     alt={product.name}
-                    fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 33vw"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
 
                   {/* View Product */}

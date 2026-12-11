@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { products } from "@/data/product";
 import { useCartStore } from "@/store/cart-store";
+import { useProductCatalog } from "@/store/product-store";
+import { useWishlistProductIds, useWishlistStore } from "@/store/wishlist-store";
+import { Heart } from "lucide-react";
 
 
 export default function ProductPage() {
@@ -11,8 +13,12 @@ export default function ProductPage() {
   const router = useRouter();
 
   const [quantity, setQuantity] = useState(1);
+  const [addedToCart, setAddedToCart] = useState(false);
 
   const addToCart = useCartStore((state) => state.addToCart);
+  const wishlistIds = useWishlistProductIds();
+  const toggleWishlist = useWishlistStore((state) => state.toggleProduct);
+  const products = useProductCatalog();
 
   const product = products.find(
     (item) => item.id === Number(params.id)
@@ -47,10 +53,10 @@ export default function ProductPage() {
       product.id,
       product.name,
       product.price,
-      quantity
+      quantity,
+      product.image,
     );
-alert(`proceed adding ${quantity} peices of ${product.name} to cart`)
-    
+    setAddedToCart(true);
   };
 
   return (
@@ -62,6 +68,7 @@ alert(`proceed adding ${quantity} peices of ${product.name} to cart`)
             <img
               src={product.image}
               alt={product.name}
+              loading="lazy"
               className="h-full w-full object-cover"
             />
           </div>
@@ -83,6 +90,18 @@ alert(`proceed adding ${quantity} peices of ${product.name} to cart`)
           <p className="mt-6 text-xl font-medium text-zinc-900 sm:text-2xl">
             ₦{product.price.toLocaleString()}
           </p>
+          <button
+            type="button"
+            onClick={() => toggleWishlist(product.id)}
+            aria-pressed={wishlistIds.includes(product.id)}
+            className="mt-4 inline-flex w-fit items-center gap-2 text-sm text-zinc-600 transition hover:text-rose-700"
+          >
+            <Heart
+              className={`h-4 w-4 ${wishlistIds.includes(product.id) ? "fill-rose-600 text-rose-600" : ""}`}
+              aria-hidden="true"
+            />
+            {wishlistIds.includes(product.id) ? "Saved to wishlist" : "Add to wishlist"}
+          </button>
 
           <div className="my-8 border-t border-zinc-200" />
 
@@ -132,8 +151,17 @@ alert(`proceed adding ${quantity} peices of ${product.name} to cart`)
             onClick={handleAddToCart}
             className="mt-8 w-full rounded-lg bg-[#B08D57] px-6 py-4 text-sm font-medium uppercase tracking-[0.2em] text-white transition duration-300 hover:bg-[#967442]"
           >
-            Add to Cart
+            {addedToCart ? "Added to Cart" : "Add to Cart"}
           </button>
+          {addedToCart && (
+            <button
+              type="button"
+              onClick={() => router.push("/cart")}
+              className="mt-4 text-sm text-[#967442] underline underline-offset-4"
+            >
+              View your cart
+            </button>
+          )}
 
           {/* Continue Shopping */}
           <button

@@ -1,10 +1,13 @@
 "use client";
 import { motion } from "framer-motion";
 import ProductCard from "./ProductCard";
-import { products } from "@/data/product";
+import { useProductCatalog } from "@/store/product-store";
 
 
 export default function BestSellers() {
+  const products = useProductCatalog();
+  const featuredProducts = products.filter((product) => product.featured);
+
   return (
     <section className="bg-[#1F2937] py-24">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -28,7 +31,7 @@ export default function BestSellers() {
         </motion.div>
 
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {products.slice(0, 4).map((product, index) => (
+          {(featuredProducts.length ? featuredProducts : products).slice(0, 4).map((product, index) => (
             <motion.div
               key={product.id}
               initial={{ opacity: 0, y: 40 }}

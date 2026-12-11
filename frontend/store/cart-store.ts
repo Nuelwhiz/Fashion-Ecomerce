@@ -6,6 +6,7 @@ type CartItem = {
   name: string;
   price: number;
   quantity: number;
+  image?: string;
 };
 
 type CartStore = {
@@ -15,7 +16,8 @@ type CartStore = {
     id: number,
     name: string,
     price: number,
-    quantity: number
+    quantity: number,
+    image?: string,
   ) => void;
 
   increaseQuantity: (id: number) => void;
@@ -30,7 +32,11 @@ export const useCartStore = create<CartStore>()(
     (set, get) => ({
       items: [],
 
-      addToCart: (id, name, price, quantity) => {
+      addToCart: (id, name, price, quantity, image) => {
+        if (!Number.isInteger(quantity) || quantity < 1) {
+          return;
+        }
+
         set((state) => {
           const existingItem = state.items.find(
             (item) => item.id === id
@@ -43,6 +49,7 @@ export const useCartStore = create<CartStore>()(
                   ? {
                       ...item,
                       quantity: item.quantity + quantity,
+                      image: image ?? item.image,
                     }
                   : item
               ),
@@ -57,6 +64,7 @@ export const useCartStore = create<CartStore>()(
                 name,
                 price,
                 quantity,
+                image,
               },
             ],
           };
@@ -83,7 +91,7 @@ export const useCartStore = create<CartStore>()(
               item.id === id
                 ? {
                     ...item,
-                    quantity: item.quantity - 1,
+                    quantity: Math.max(0, item.quantity - 1),
                   }
                 : item
             )

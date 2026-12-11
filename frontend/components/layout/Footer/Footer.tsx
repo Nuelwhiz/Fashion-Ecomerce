@@ -21,11 +21,10 @@ export default function Footer() {
   ];
 
   const categories = [
-    "Senator Wear",
-    "Agbada",
-    "Kaftans",
-    "Street Shirts",
-    "Custom Tailoring",
+    { name: "Senator Wears", slug: "senator-wears" },
+    { name: "Native Wears", slug: "native-wears" },
+    { name: "Casual", slug: "casual" },
+    { name: "New Arrivals", slug: "new-arrivals" },
   ];
 
   return (
@@ -73,11 +72,13 @@ export default function Footer() {
 
             <ul className="space-y-4 text-gray-400">
               {categories.map((category) => (
-                <li
-                  key={category}
-                  className="transition-colors duration-300 hover:text-[#C19A6B] cursor-pointer"
-                >
-                  {category}
+                <li key={category.slug}>
+                  <Link
+                    href={category.slug === "new-arrivals" ? "/new-arrivals" : `/collections/${category.slug}`}
+                    className="transition-colors duration-300 hover:text-[#C19A6B]"
+                  >
+                    {category.name}
+                  </Link>
                 </li>
               ))}
             </ul>

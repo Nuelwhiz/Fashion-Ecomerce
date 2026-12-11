@@ -4,11 +4,13 @@ export type Product = {
   category: string;
   price: number;
   image: string;
+  description?: string;
+  featured?: boolean;
+  active?: boolean;
+  createdAt?: string;
 };
 
 export const products: Product[] = [
-
-  
   {
     id: 1,
     name: "Luxury Senator Wear",
@@ -16,6 +18,7 @@ export const products: Product[] = [
     price: 45000,
     image:
       "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f",
+    featured: true,
   },
   {
     id: 2,
@@ -24,6 +27,7 @@ export const products: Product[] = [
     price: 80000,
     image:
       "https://images.unsplash.com/photo-1496747611176-843222e1e57c",
+    featured: true,
   },
   {
     id: 3,
@@ -32,6 +36,7 @@ export const products: Product[] = [
     price: 55000,
     image:
       "https://images.unsplash.com/photo-1529139574466-a303027c1d8b",
+    featured: true,
   },
   {
     id: 4,
@@ -48,6 +53,7 @@ export const products: Product[] = [
     price: 120000,
     image:
       "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=85",
+    featured: true,
   },
   {
     id: 6,

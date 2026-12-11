@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
 import { useCartStore } from "@/store/cart-store";
 
 export default function PaymentPage() {
   const items = useCartStore((state) => state.items);
+  const [paymentMessage, setPaymentMessage] = useState("");
 
   const subtotal = items.reduce(
     (total, item) => total + item.price * item.quantity,
@@ -42,8 +44,9 @@ export default function PaymentPage() {
   }
 
   const handlePayment = () => {
-    // Real payment integration will be added here.
-    alert("Payment integration coming next.");
+    setPaymentMessage(
+      "Payment is not connected yet. Connect a payment provider before accepting orders.",
+    );
   };
 
   return (
@@ -126,6 +129,11 @@ export default function PaymentPage() {
             >
               Pay ₦{subtotal.toLocaleString()}
             </button>
+            {paymentMessage && (
+              <p role="status" className="mt-3 text-sm text-amber-800">
+                {paymentMessage}
+              </p>
+            )}
 
             {/* Back to Checkout */}
             <Link

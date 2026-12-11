@@ -1,11 +1,12 @@
 "use client";
 
 import { useCartStore } from "@/store/cart-store";
-import { products } from "@/data/product";
 import Link from "next/link";
+import { useProductCatalog } from "@/store/product-store";
 
 export default function CartPage() {
   const items = useCartStore((state) => state.items);
+  const products = useProductCatalog();
 
   const increaseQuantity = useCartStore(
     (state) => state.increaseQuantity
@@ -87,23 +88,14 @@ export default function CartPage() {
         {/* Cart Items */}
         <div className="mt-10 space-y-8">
           {items.map((item) => {
-            const product = products.find(
+            const catalogProduct = products.find(
               (product) => product.id === item.id
             );
-
-            if (!product) {
-  return (
-    <div key={item.id} className="border-b border-red-300 py-6">
-      <p className="text-red-600">
-        Product not found — ID: {item.id}
-      </p>
-
-      <p className="mt-2 text-sm text-gray-500">
-        {item.name}
-      </p>
-    </div>
-  );
-}
+            const product = {
+              name: catalogProduct?.name ?? item.name,
+              price: item.price,
+              image: catalogProduct?.image ?? item.image,
+            };
 
             return (
               <div
@@ -115,11 +107,14 @@ export default function CartPage() {
 
                   {/* Product Image */}
                   <div className="relative aspect-3/4 w-28 shrink-0 overflow-hidden rounded-sm bg-[#f1eee7]">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      className="absolute inset-0 h-full w-full object-cover"
-                    />
+                    {product.image && (
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        loading="lazy"
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                    )}
                   </div>
 
                   {/* Product Information */}

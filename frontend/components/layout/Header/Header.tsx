@@ -10,8 +10,12 @@ import {
   ChevronDown,
   X,
 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useCartStore } from "@/store/cart-store";
+
+const subscribeToMount = () => () => {};
+const getMountedSnapshot = () => true;
+const getServerMountedSnapshot = () => false;
 
 const links = [
   { name: "Home", href: "/" },
@@ -19,14 +23,14 @@ const links = [
   {
     name: "Collections",
     dropdown: [
-      { name: "Men", href: "/collections/men" },
-      { name: "Women", href: "/collections/women" },
-      { name: "New Arrivals", href: "/collections/new-arrivals" },
+      { name: "All Collections", href: "/collections" },
+      { name: "New Arrivals", href: "/new-arrivals" },
       { name: "Best Sellers", href: "/collections/best-sellers" },
     ],
   },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
+  { name: "Admin", href: "/admin" },
 ];
 
 export default function Header() {
@@ -34,7 +38,11 @@ export default function Header() {
 
   const cartCount = useCartStore((state) => state.cartCount());
 
-  const [hasMounted, setHasMounted] = useState(false);
+  const hasMounted = useSyncExternalStore(
+    subscribeToMount,
+    getMountedSnapshot,
+    getServerMountedSnapshot,
+  );
   const [isScrolled, setIsScrolled] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(false);
 
@@ -42,11 +50,6 @@ export default function Header() {
   const [mobileDropdown, setMobileDropdown] = useState(false);
 
   const dropdownRef = useRef<HTMLDivElement>(null);
-
-  // Prevent hydration mismatch for cart count
-  useEffect(() => {
-    setHasMounted(true);
-  }, []);
 
   // Header scroll effect
   useEffect(() => {
@@ -79,12 +82,6 @@ export default function Header() {
     };
   }, []);
 
-  // Close mobile menu when route changes
-  useEffect(() => {
-    setMobileMenu(false);
-    setMobileDropdown(false);
-  }, [pathname]);
-
   return (
     <header
       className={`sticky top-0 z-50 border-b transition-all duration-300 ${
@@ -97,6 +94,7 @@ export default function Header() {
         {/* Logo */}
         <Link
           href="/"
+          onClick={() => setMobileMenu(false)}
           className="text-xl font-bold tracking-[0.2em] text-zinc-900 transition hover:text-amber-600 sm:text-2xl md:text-3xl"
         >
           EMIFEX
@@ -186,22 +184,22 @@ export default function Header() {
         {/* Desktop Icons */}
         <div className="hidden items-center gap-5 lg:flex">
           {/* Search */}
-          <button
-            type="button"
+          <Link
+            href="/search"
             aria-label="Search"
             className="text-amber-600 transition hover:text-zinc-700"
           >
             <Search className="h-5 w-5" />
-          </button>
+          </Link>
 
           {/* Wishlist */}
-          <button
-            type="button"
+          <Link
+            href="/wishlist"
             aria-label="Wishlist"
             className="text-zinc-900 transition hover:text-red-500"
           >
             <Heart className="h-5 w-5" />
-          </button>
+          </Link>
 
           {/* Cart */}
           <Link
@@ -221,6 +219,7 @@ export default function Header() {
           {/* Shop Now */}
           <Link
             href="/shop"
+            onClick={() => setMobileMenu(false)}
             className="rounded-full bg-zinc-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-amber-700"
           >
             Shop Now
@@ -229,6 +228,12 @@ export default function Header() {
 
         {/* Mobile Actions */}
         <div className="flex items-center gap-4 lg:hidden">
+          <Link href="/search" aria-label="Search" className="text-zinc-900">
+            <Search className="h-5 w-5" />
+          </Link>
+          <Link href="/wishlist" aria-label="Wishlist" className="text-zinc-900">
+            <Heart className="h-5 w-5" />
+          </Link>
           {/* Mobile Cart */}
           <Link
             href="/cart"
@@ -311,6 +316,10 @@ export default function Header() {
                             <Link
                               key={drop.name}
                               href={drop.href}
+                              onClick={() => {
+                                setMobileMenu(false);
+                                setMobileDropdown(false);
+                              }}
                               className={`rounded-md px-3 py-2 text-sm transition ${
                                 isSubActive
                                   ? "bg-amber-100 font-semibold text-amber-900"
@@ -333,6 +342,10 @@ export default function Header() {
                 <Link
                   key={item.name}
                   href={item.href}
+                  onClick={() => {
+                    setMobileMenu(false);
+                    setMobileDropdown(false);
+                  }}
                   className={`rounded-lg px-4 py-3 text-sm font-medium uppercase tracking-widest transition ${
                     isActive
                       ? "bg-amber-100 text-amber-800"
