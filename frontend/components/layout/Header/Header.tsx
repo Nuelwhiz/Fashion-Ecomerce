@@ -7,11 +7,13 @@ import {
   Menu,
   Search,
   ShoppingBag,
+  UserRound,
   ChevronDown,
   X,
 } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useCartStore } from "@/store/cart-store";
+import { useDemoHydration, useEcommerceStore } from "@/store/ecommerce-store";
 
 const subscribeToMount = () => () => {};
 const getMountedSnapshot = () => true;
@@ -34,9 +36,16 @@ const links = [
 ];
 
 export default function Header() {
+  useDemoHydration();
   const pathname = usePathname();
 
   const cartCount = useCartStore((state) => state.cartCount());
+  const currentUser = useEcommerceStore((state) =>
+    state.users.find((user) => user.id === state.currentUserId),
+  );
+  const visibleLinks = currentUser?.role === "admin"
+    ? links
+    : links.filter((item) => item.name !== "Admin");
 
   const hasMounted = useSyncExternalStore(
     subscribeToMount,
@@ -102,7 +111,7 @@ export default function Header() {
 
         {/* Desktop Navigation */}
         <nav className="hidden items-center gap-2 lg:flex">
-          {links.map((item) => {
+          {visibleLinks.map((item) => {
             if (item.dropdown) {
               const isChildActive = item.dropdown.some(
                 (drop) => pathname === drop.href
@@ -183,6 +192,13 @@ export default function Header() {
 
         {/* Desktop Icons */}
         <div className="hidden items-center gap-5 lg:flex">
+          <Link
+            href={currentUser?.role === "admin" ? "/admin" : currentUser ? "/account" : "/login"}
+            aria-label={currentUser ? "Your account" : "Sign in"}
+            className="text-zinc-900 transition hover:text-amber-700"
+          >
+            <UserRound className="h-5 w-5" />
+          </Link>
           {/* Search */}
           <Link
             href="/search"
@@ -228,6 +244,13 @@ export default function Header() {
 
         {/* Mobile Actions */}
         <div className="flex items-center gap-4 lg:hidden">
+          <Link
+            href={currentUser?.role === "admin" ? "/admin" : currentUser ? "/account" : "/login"}
+            aria-label={currentUser ? "Your account" : "Sign in"}
+            className="text-zinc-900"
+          >
+            <UserRound className="h-5 w-5" />
+          </Link>
           <Link href="/search" aria-label="Search" className="text-zinc-900">
             <Search className="h-5 w-5" />
           </Link>
@@ -274,7 +297,7 @@ export default function Header() {
           }`}
         >
           <nav className="flex flex-col gap-2 px-6 py-6">
-            {links.map((item) => {
+            {visibleLinks.map((item) => {
               if (item.dropdown) {
                 const isChildActive = item.dropdown.some(
                   (drop) => pathname === drop.href

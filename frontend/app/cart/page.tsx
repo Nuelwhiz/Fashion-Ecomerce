@@ -3,8 +3,10 @@
 import { useCartStore } from "@/store/cart-store";
 import Link from "next/link";
 import { useProductCatalog } from "@/store/product-store";
+import { useState } from "react";
 
 export default function CartPage() {
+  const [inventoryError, setInventoryError] = useState("");
   const items = useCartStore((state) => state.items);
   const products = useProductCatalog();
 
@@ -87,7 +89,7 @@ export default function CartPage() {
 
         {/* Cart Items */}
         <div className="mt-10 space-y-8">
-          {items.map((item) => {
+          {items.map((item, index) => {
             const catalogProduct = products.find(
               (product) => product.id === item.id
             );
@@ -99,7 +101,7 @@ export default function CartPage() {
 
             return (
               <div
-                key={item.id}
+                key={`${item.id}-${item.size ?? ""}-${item.color ?? ""}-${index}`}
                 className="flex flex-col gap-6 border-b border-[#e5e1d8] pb-8 sm:flex-row sm:items-center sm:justify-between"
               >
                 {/* Product */}
@@ -130,6 +132,7 @@ export default function CartPage() {
                     <p className="mt-2 text-[#525252]">
                       ₦{product.price.toLocaleString()}
                     </p>
+                    {(item.size || item.color) && <p className="mt-1 text-sm text-[#737373]">{[item.size, item.color].filter(Boolean).join(" · ")}</p>}
 
                     <p className="mt-2 text-sm text-[#a3a3a3]">
                       Item total: ₦
@@ -148,7 +151,7 @@ export default function CartPage() {
                     <button
                       type="button"
                       onClick={() =>
-                        decreaseQuantity(item.id)
+                        decreaseQuantity(item.id, item.size, item.color)
                       }
                       className="px-4 py-2 text-lg text-[#404040] transition hover:bg-[#f8f1df] hover:text-[#b8860b]"
                       aria-label={`Decrease ${product.name} quantity`}
@@ -165,8 +168,9 @@ export default function CartPage() {
                     <button
                       type="button"
                       onClick={() =>
-                        increaseQuantity(item.id)
+                        setInventoryError(increaseQuantity(item.id, item.size, item.color) ? "" : `${product.name} has no more available stock.`)
                       }
+                      disabled={item.quantity >= (catalogProduct?.stock ?? 0)}
                       className="px-4 py-2 text-lg text-[#404040] transition hover:bg-[#f8f1df] hover:text-[#b8860b]"
                       aria-label={`Increase ${product.name} quantity`}
                     >
@@ -178,7 +182,7 @@ export default function CartPage() {
                   <button
                     type="button"
                     onClick={() =>
-                      removeFromCart(item.id)
+                      removeFromCart(item.id, item.size, item.color)
                     }
                     className="text-sm text-[#737373] underline underline-offset-4 transition hover:text-[#b8860b]"
                   >
@@ -189,6 +193,7 @@ export default function CartPage() {
             );
           })}
         </div>
+        {inventoryError && <p role="alert" className="mt-4 text-sm text-red-700">{inventoryError}</p>}
 
         {/* Cart Summary */}
         <div className="mt-12 flex justify-end">

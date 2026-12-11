@@ -2,9 +2,11 @@ This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-
 
 ## Storefront and catalog
 
-The storefront catalog is defined by the `Product` type and demo seed data in `data/product.ts`. The admin page at `/admin` supports creating, editing, featuring, hiding, and removing products. Product records are persisted in the browser with the `emifex-products-v1` Zustand store and are shared by the shop, collections, search, product detail, and home-page product sections. Product images are supplied as a URL or a path under `public/`.
+The storefront catalog is defined by the `Product` type and demo seed data in `data/product.ts`. The `/admin` dashboard includes product, order, customer, activity, cart, checkout, category, and settings pages. Product records support image URL lists, options, discounts, inventory, and publication status; the shared catalog is used by storefront pages. Demo data is persisted in the `emifex-demo-store-v1` Zustand store in the current browser.
 
-This is frontend-only demo persistence: browser changes do not sync across devices and the admin route is not authenticated. For production, connect the product-store actions to an API/repository using the existing product shape, add server-side admin authorization, and store uploaded image files in a media service. Contact, custom-design, newsletter, checkout, and payment screens are presentation/validation flows only; connect them to backend endpoints and a payment provider before accepting submissions or orders.
+The admin demo account is `admin@emifex.test` / `EmifexDemo123!`. Customer registration, role guards, account pages, order creation, inventory changes, activity monitoring, and payment choices are simulations only. Browser-local data is inspectable, not secure, and does not sync across devices or represent real payment processing. Product images are entered as URLs or paths under `public/`; image file upload is not implemented.
+
+For production, connect the store actions to backend APIs/repositories, replace client-side demo authentication with server-side identity and authorization, persist customer/order/catalog data remotely, add media uploads, and integrate a payment provider. Contact, custom-design, and newsletter forms also need backend endpoints before accepting submissions.
 
 ## Getting Started
 

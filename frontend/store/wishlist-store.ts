@@ -1,43 +1,10 @@
 "use client";
 
-import { useEffect } from "react";
-import { create } from "zustand";
-import { persist } from "zustand/middleware";
+import { useEcommerceStore, useDemoHydration } from "@/store/ecommerce-store";
 
-type WishlistStore = {
-  productIds: number[];
-  toggleProduct: (id: number) => void;
-};
-
-export const useWishlistStore = create<WishlistStore>()(
-  persist(
-    (set) => ({
-      productIds: [],
-      toggleProduct: (id) =>
-        set((state) => ({
-          productIds: state.productIds.includes(id)
-            ? state.productIds.filter((productId) => productId !== id)
-            : [...state.productIds, id],
-        })),
-    }),
-    {
-      name: "emifex-wishlist-v1",
-      skipHydration: true,
-    },
-  ),
-);
-
-let wishlistHydrationStarted = false;
+export const useWishlistStore = useEcommerceStore;
 
 export function useWishlistProductIds() {
-  const productIds = useWishlistStore((state) => state.productIds);
-
-  useEffect(() => {
-    if (!wishlistHydrationStarted) {
-      wishlistHydrationStarted = true;
-      void useWishlistStore.persist.rehydrate();
-    }
-  }, []);
-
-  return productIds;
+  useDemoHydration();
+  return useEcommerceStore((state) => state.productIds);
 }
