@@ -156,6 +156,7 @@ type EcommerceState = {
   updateProduct: (id: number, patch: Partial<ProductInput>) => void;
   removeProduct: (id: number) => void;
   setProductPublished: (id: number, published: boolean) => void;
+  setUserRestricted: (id: string, restricted: boolean) => boolean;
   adjustStock: (id: number, delta: number) => void;
   addCategory: (name: string, description?: string) => boolean;
   updateCategory: (id: string, name: string, description: string) => boolean;
@@ -271,6 +272,22 @@ export const useEcommerceStore = create<EcommerceState>()(
           ),
           activities: addActivity(state, published ? "product_published" : "product_unpublished", undefined, id),
         })),
+
+      setUserRestricted: (id, restricted) => {
+        const user = get().users.find((item) => item.id === id);
+        if (!user || user.role !== "customer" || user.restricted === restricted) return false;
+        set((state) => ({
+          users: state.users.map((item) =>
+            item.id === id ? { ...item, restricted } : item,
+          ),
+          activities: addActivity(
+            state,
+            restricted ? "customer_account_restricted" : "customer_account_restored",
+            user.email,
+          ),
+        }));
+        return true;
+      },
 
       adjustStock: (id, delta) =>
         set((state) => ({
@@ -493,7 +510,7 @@ export const useEcommerceStore = create<EcommerceState>()(
       startSession: (userId) => {
         const state = get();
         const user = state.users.find((item) => item.id === userId);
-        if (!user) return false;
+        if (!user || user.restricted) return false;
         const nextState = { ...state, currentUserId: userId };
         set({
           currentUserId: userId,

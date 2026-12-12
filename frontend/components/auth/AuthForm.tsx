@@ -66,7 +66,16 @@ export default function AuthForm({
       if (mode === "login") {
         const userId = await authenticateDemoUser(email, password, role, users);
         if (!userId || !startSession(userId)) {
-          setError("Email or password is incorrect.");
+          const matchingUser = users.find(
+            (user) =>
+              user.email.toLowerCase() === email.trim().toLowerCase() &&
+              user.role === role,
+          );
+          setError(
+            matchingUser?.restricted
+              ? "This account has been restricted. Contact the store administrator."
+              : "Email or password is incorrect.",
+          );
           return;
         }
         window.location.assign(role === "admin" ? "/admin" : "/account");

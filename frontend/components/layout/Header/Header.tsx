@@ -104,7 +104,7 @@ export default function Header() {
         <Link
           href="/"
           onClick={() => setMobileMenu(false)}
-          className="text-xl font-bold tracking-[0.2em] text-zinc-900 transition hover:text-amber-600 sm:text-2xl md:text-3xl"
+          className="text-lg font-bold tracking-[0.2em] text-zinc-900 transition hover:text-amber-600 sm:text-2xl md:text-3xl"
         >
           EMIFEX
         </Link>
@@ -243,7 +243,7 @@ export default function Header() {
         </div>
 
         {/* Mobile Actions */}
-        <div className="flex items-center gap-4 lg:hidden">
+        <div className="flex items-center gap-1.5 lg:hidden sm:gap-3">
           <Link
             href={currentUser?.role === "admin" ? "/admin" : currentUser ? "/account" : "/login"}
             aria-label={currentUser ? "Your account" : "Sign in"}

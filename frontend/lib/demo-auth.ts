@@ -36,6 +36,7 @@ export async function authenticateDemoUser(
     (candidate) =>
       candidate.email.toLowerCase() === normalizedEmail &&
       candidate.role === role &&
+      !candidate.restricted &&
       candidate.passwordHash,
   );
   if (!user?.passwordHash) return undefined;

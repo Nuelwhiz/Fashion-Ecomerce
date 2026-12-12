@@ -36,6 +36,7 @@ export type DemoUser = {
   email: string;
   phone: string;
   role: UserRole;
+  restricted?: boolean;
   passwordHash?: string;
   createdAt: string;
   addresses: Address[];

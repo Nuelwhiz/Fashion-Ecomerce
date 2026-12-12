@@ -22,7 +22,7 @@ const navigation = [
   { label: "Overview", href: "/admin", icon: LayoutDashboard },
   { label: "Products", href: "/admin/products", icon: Package },
   { label: "Orders", href: "/admin/orders", icon: ClipboardList },
-  { label: "Customers", href: "/admin/customers", icon: Users },
+  { label: "Users", href: "/admin/customers", icon: Users },
   { label: "Activities", href: "/admin/activities", icon: Activity },
   { label: "Carts", href: "/admin/carts", icon: ShoppingCart },
   { label: "Checkouts", href: "/admin/checkouts", icon: Boxes },

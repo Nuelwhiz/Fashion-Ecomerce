@@ -19,14 +19,16 @@ export default function RequireRole({
   const hasHydrated = useEcommerceStore((state) => state.hasHydrated);
   const currentUserId = useEcommerceStore((state) => state.currentUserId);
   const users = useEcommerceStore((state) => state.users);
+  const endSession = useEcommerceStore((state) => state.endSession);
   const currentUser = users.find((user) => user.id === currentUserId);
-  const isAllowed = currentUser?.role === role;
+  const isAllowed = currentUser?.role === role && !currentUser.restricted;
 
   useEffect(() => {
     if (hasHydrated && !isAllowed) {
+      if (currentUser?.restricted) endSession();
       router.replace(role === "admin" ? "/admin/login" : "/login");
     }
-  }, [hasHydrated, isAllowed, pathname, role, router]);
+  }, [currentUser?.restricted, endSession, hasHydrated, isAllowed, pathname, role, router]);
 
   if (!hasHydrated || !isAllowed) {
     return (
