@@ -49,8 +49,8 @@ export default function Testimonials() {
             ))}
           </CarouselContent>
 
-          <CarouselPrevious className="hidden md:flex" />
-          <CarouselNext className="hidden md:flex" />
+          <CarouselPrevious className="hidden md:flex md:left-0 lg:-left-12" />
+          <CarouselNext className="hidden md:flex md:right-0 lg:-right-12" />
         </Carousel>
       </div>
     </section>

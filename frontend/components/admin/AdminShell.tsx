@@ -63,8 +63,8 @@ export default function AdminShell({
           </button>
         </div>
       </header>
-      <div className="mx-auto grid max-w-[1600px] gap-6 p-4 sm:p-6 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-8 lg:p-8">
-        <aside className="h-fit rounded-xl border border-zinc-200 bg-white p-3 lg:sticky lg:top-24">
+      <div className="mx-auto grid grid-cols-1 max-w-[1600px] gap-6 p-4 sm:p-6 lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-8 lg:p-8">
+        <aside className="h-fit min-w-0 rounded-xl border border-zinc-200 bg-white p-3 lg:sticky lg:top-24">
           <nav aria-label="Admin navigation" className="flex gap-1 overflow-x-auto lg:flex-col">
             {navigation.map(({ label, href, icon: Icon }) => {
               const active = pathname === href || (href !== "/admin" && pathname.startsWith(`${href}/`));
