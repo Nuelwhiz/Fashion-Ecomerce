@@ -17,12 +17,12 @@ export default function AccountOrderDetailPage() {
       <div className="mx-auto max-w-7xl">
         <Link href="/account/orders" className="text-sm text-amber-800 hover:underline">← Order history</Link>
         <h1 className="mt-4 text-3xl font-medium text-zinc-950">Track order</h1>
-        <div className="mt-8 grid gap-6 lg:grid-cols-[230px_1fr]">
+        <div className="mt-8 grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[230px_minmax(0,1fr)]">
           <AccountNavigation />
           {!order ? (
-            <p className="rounded-xl border border-zinc-200 bg-white p-8 text-sm text-zinc-600">This order is not available in your account.</p>
+            <p className="min-w-0 rounded-xl border border-zinc-200 bg-white p-8 text-sm text-zinc-600">This order is not available in your account.</p>
           ) : (
-            <section className="rounded-xl border border-zinc-200 bg-white p-6">
+            <section className="min-w-0 rounded-xl border border-zinc-200 bg-white p-6">
               <div className="flex flex-wrap justify-between gap-4 border-b border-zinc-100 pb-5">
                 <div><p className="text-xs uppercase tracking-widest text-zinc-500">Order</p><h2 className="mt-1 font-medium">{order.id}</h2></div>
                 <p className="rounded-full bg-amber-50 px-3 py-1 text-sm text-amber-900">{order.status}</p>

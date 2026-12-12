@@ -23,7 +23,7 @@ export default function AccountNavigation() {
   };
 
   return (
-    <aside className="h-fit rounded-xl border border-zinc-200 bg-white p-4">
+    <aside className="h-fit min-w-0 rounded-xl border border-zinc-200 bg-white p-4">
       <nav className="flex gap-2 overflow-x-auto lg:flex-col">
         {links.map((link) => (
           <Link

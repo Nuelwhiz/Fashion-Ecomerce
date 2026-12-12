@@ -29,8 +29,8 @@ export default function AccountAddressesPage() {
   return (
     <main className="min-h-[65vh] bg-[#faf9f6] px-5 py-12 sm:px-8">
       <div className="mx-auto max-w-7xl"><p className="text-xs uppercase tracking-[0.3em] text-amber-700">Your account</p><h1 className="mt-3 text-3xl font-medium text-zinc-950">Saved addresses</h1>
-        <div className="mt-8 grid gap-6 lg:grid-cols-[230px_1fr]"><AccountNavigation />
-          <div className="space-y-5">
+        <div className="mt-8 grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[230px_minmax(0,1fr)]"><AccountNavigation />
+          <div className="min-w-0 space-y-5">
             <form onSubmit={submit} className="grid gap-4 rounded-xl border border-zinc-200 bg-white p-5 sm:grid-cols-2">
               <h2 className="text-lg font-medium sm:col-span-2">Add an address</h2>
               <AddressField label="Address label" value={address.label} onChange={(value) => setAddress({ ...address, label: value })} placeholder="Home, Office" />

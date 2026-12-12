@@ -16,9 +16,9 @@ export default function AccountPage() {
       <div className="mx-auto max-w-7xl">
         <p className="text-xs uppercase tracking-[0.3em] text-amber-700">Customer account</p>
         <h1 className="mt-3 text-3xl font-medium text-zinc-950">Welcome, {user?.fullName}</h1>
-        <div className="mt-8 grid gap-6 lg:grid-cols-[230px_1fr]">
+        <div className="mt-8 grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[230px_minmax(0,1fr)]">
           <AccountNavigation />
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             <section className="rounded-xl border border-zinc-200 bg-white p-6">
               <h2 className="text-lg font-medium text-zinc-950">Your account</h2>
               <p className="mt-2 text-sm text-zinc-600">Manage your profile, saved addresses, wishlist, and orders.</p>

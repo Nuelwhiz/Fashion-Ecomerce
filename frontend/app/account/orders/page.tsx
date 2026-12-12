@@ -15,9 +15,9 @@ export default function AccountOrdersPage() {
       <div className="mx-auto max-w-7xl">
         <p className="text-xs uppercase tracking-[0.3em] text-amber-700">Your account</p>
         <h1 className="mt-3 text-3xl font-medium text-zinc-950">Order history</h1>
-        <div className="mt-8 grid gap-6 lg:grid-cols-[230px_1fr]">
+        <div className="mt-8 grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[230px_minmax(0,1fr)]">
           <AccountNavigation />
-          <section className="overflow-hidden rounded-xl border border-zinc-200 bg-white">
+          <section className="min-w-0 overflow-hidden rounded-xl border border-zinc-200 bg-white">
             {orders.length ? orders.map((order) => (
               <Link key={order.id} href={`/account/orders/${order.id}`} className="flex flex-col gap-3 border-b border-zinc-100 p-5 last:border-0 sm:flex-row sm:items-center sm:justify-between">
                 <div>
