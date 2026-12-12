@@ -110,7 +110,7 @@ export default function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-2 lg:flex">
+        <nav className="hidden items-center gap-2 xl:flex">
           {visibleLinks.map((item) => {
             if (item.dropdown) {
               const isChildActive = item.dropdown.some(
@@ -191,7 +191,7 @@ export default function Header() {
         </nav>
 
         {/* Desktop Icons */}
-        <div className="hidden items-center gap-5 lg:flex">
+        <div className="hidden items-center gap-5 xl:flex">
           <Link
             href={currentUser?.role === "admin" ? "/admin" : currentUser ? "/account" : "/login"}
             aria-label={currentUser ? "Your account" : "Sign in"}
@@ -243,7 +243,7 @@ export default function Header() {
         </div>
 
         {/* Mobile Actions */}
-        <div className="flex items-center gap-1.5 lg:hidden sm:gap-3">
+        <div className="flex items-center gap-1.5 xl:hidden sm:gap-3">
           <Link
             href={currentUser?.role === "admin" ? "/admin" : currentUser ? "/account" : "/login"}
             aria-label={currentUser ? "Your account" : "Sign in"}
@@ -290,7 +290,7 @@ export default function Header() {
 
         {/* Mobile Menu */}
         <div
-          className={`absolute left-0 top-full w-full border-t bg-white shadow-lg transition-all duration-300 lg:hidden ${
+          className={`absolute left-0 top-full w-full border-t bg-white shadow-lg transition-all duration-300 xl:hidden ${
             mobileMenu
               ? "visible translate-y-0 opacity-100"
               : "invisible -translate-y-5 opacity-0"
