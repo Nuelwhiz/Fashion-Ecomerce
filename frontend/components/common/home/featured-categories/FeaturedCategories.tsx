@@ -1,48 +1,50 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import MotionReveal from "@/components/common/home/MotionReveal";
 import CategoryCard from "./CategoryCard";
 import { categories } from "./CategoryData";
 
 export default function FeaturedCategories() {
   return (
-    <section className="py-24 px-6 lg:px-20 bg-[#FAF8F5]">
-      <motion.div
-        initial={{ opacity: 0, y: 35 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7 }}
-        className="text-center mb-16"
-      >
-        <span className="uppercase tracking-[6px] text-[#C89B3C] text-sm">
-          Collections
-        </span>
-
-        <h2 className="mt-4 text-4xl md:text-5xl font-bold text-black">
-          Explore Our Categories
-        </h2>
-
-        <p className="max-w-2xl mx-auto mt-5 text-gray-600">
-          Carefully tailored fashion pieces that combine elegance, comfort, and
-          timeless style for every occasion.
-        </p>
-      </motion.div>
-
-      <div className="grid md:grid-cols-2 gap-8">
-        {categories.map((category, index) => (
-          <motion.div
-            key={category.id}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{
-              delay: index * 0.2,
-              duration: 0.7,
-            }}
+    <section
+      aria-labelledby="featured-collections-title"
+      className="bg-brand-ivory py-16 sm:py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="mb-8 flex flex-col gap-5 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+          <MotionReveal>
+            <p className="text-xs font-medium uppercase tracking-[0.24em] text-[#7b6038]">
+              Find your expression
+            </p>
+            <h2
+              id="featured-collections-title"
+              className="mt-3 font-display text-4xl leading-tight text-brand-charcoal sm:text-5xl"
+            >
+              Collections to make your own
+            </h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-[#655d53] sm:text-base">
+              Explore considered looks for work, celebration, and everything
+              in between.
+            </p>
+          </MotionReveal>
+          <Link
+            href="/collections"
+            className="inline-flex min-h-11 items-center gap-2 self-start text-sm font-medium text-brand-charcoal transition-colors hover:text-[#8a6b42] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8a6b42] sm:self-auto"
           >
-            <CategoryCard title={category.title} image={category.image} />
-          </motion.div>
-        ))}
+            View all collections
+            <ArrowRight aria-hidden="true" size={16} />
+          </Link>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:gap-6 xl:grid-cols-3">
+          {categories.map((category, index) => (
+            <MotionReveal key={category.id} delay={index * 0.08}>
+              <CategoryCard {...category} />
+            </MotionReveal>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -13,13 +13,13 @@ const Button = ({
 }: ButtonProps) => {
   const variants = {
     primary:
-      "bg-[#C89B3C] text-white hover:bg-[#b88b2d] shadow-lg hover:shadow-xl",
+      "bg-brand-charcoal text-brand-ivory shadow-sm hover:bg-[#34312c] hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6b42]",
 
     secondary:
-      "bg-black text-white hover:bg-neutral-800 shadow-lg hover:shadow-xl",
+      "bg-brand-beige text-brand-charcoal hover:bg-[#ddd0bd] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6b42]",
 
     outline:
-      "border border-[#C89B3C] text-[#C89B3C] hover:bg-[#C89B3C] hover:text-white",
+      "border border-[#b8aa96] text-brand-charcoal hover:border-brand-charcoal hover:bg-brand-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8a6b42]",
   };
 
   return (

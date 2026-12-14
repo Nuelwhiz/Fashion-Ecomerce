@@ -1,9 +1,10 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import MotionReveal from "@/components/common/home/MotionReveal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useState, type FormEvent } from "react";
 
 export default function Newsletter() {
   const [submitted, setSubmitted] = useState(false);
@@ -15,51 +16,52 @@ export default function Newsletter() {
   };
 
   return (
-    <section className="bg-[#111827] py-24">
-      <div className="mx-auto max-w-4xl px-6 text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+    <section
+      aria-labelledby="newsletter-title"
+      className="bg-brand-charcoal py-16 text-brand-ivory sm:py-20 lg:py-24"
+    >
+      <MotionReveal className="mx-auto max-w-3xl px-5 text-center sm:px-8">
+        <p className="text-xs font-medium uppercase tracking-[0.24em] text-brand-champagne">
+          A note from EMIFEX
+        </p>
+        <h2
+          id="newsletter-title"
+          className="mt-4 font-display text-4xl leading-tight sm:text-5xl"
         >
-          <span className="uppercase tracking-[6px] text-[#C19A6B]">
-            Stay Updated
-          </span>
+          A little inspiration, in your inbox.
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-brand-ivory/70 sm:text-base">
+          Hear about new arrivals, considered styling, and what is happening at
+          the atelier.
+        </p>
 
-          <h2 className="mt-4 text-4xl md:text-5xl font-bold text-white">
-            Join the EMIFEX Community
-          </h2>
-
-          <p className="mx-auto mt-6 max-w-2xl text-gray-300 leading-8">
-            Be the first to discover our newest collections, exclusive offers,
-            fashion tips, and special promotions delivered straight to your
-            inbox.
-          </p>
-
-          <form onSubmit={handleSubmit} className="mt-12 flex flex-col gap-4 sm:flex-row">
-            <Input
-              type="email"
-              name="email"
-              required
-              placeholder="Enter your email address"
-              className="h-14 rounded-full border-white/20 bg-white text-black placeholder:text-gray-500"
-            />
-
-            <Button
-              type="submit"
-              className="h-14 rounded-full bg-[#C19A6B] px-8 text-white hover:bg-[#A87E50]"
-            >
-              Subscribe
-            </Button>
-          </form>
-          {submitted && (
-            <p role="status" className="mt-4 text-sm text-white">
-              Thanks for your interest. Connect the newsletter endpoint to save subscriptions.
-            </p>
-          )}
-        </motion.div>
-      </div>
+        <form
+          onSubmit={handleSubmit}
+          className="mx-auto mt-8 flex max-w-xl flex-col gap-3 sm:flex-row"
+        >
+          <Input
+            type="email"
+            name="email"
+            required
+            placeholder="Your email address"
+            aria-label="Your email address"
+            onChange={() => setSubmitted(false)}
+            className="h-12 min-w-0 flex-1 rounded-full border-white/30 bg-white px-5 text-brand-charcoal placeholder:text-[#746b5f] focus-visible:ring-brand-champagne"
+          />
+          <Button
+            type="submit"
+            className="h-12 rounded-full bg-brand-champagne px-6 text-brand-charcoal hover:bg-[#d2b37d] focus-visible:ring-brand-champagne"
+          >
+            Join the list
+            <ArrowRight aria-hidden="true" />
+          </Button>
+        </form>
+        <p role="status" aria-live="polite" className="mt-4 min-h-5 text-xs text-brand-ivory/70">
+          {submitted
+            ? "Thanks for your interest. This frontend demo does not save email addresses."
+            : "No spam. Newsletter sign-ups are not stored in this frontend demo."}
+        </p>
+      </MotionReveal>
     </section>
   );
 }

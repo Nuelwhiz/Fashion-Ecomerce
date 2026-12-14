@@ -1,4 +1,4 @@
-import { LucideIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 interface FeatureCardProps {
   title: string;
@@ -6,52 +6,22 @@ interface FeatureCardProps {
   icon: LucideIcon;
 }
 
-const FeatureCard = ({
+export default function FeatureCard({
   title,
   description,
   icon: Icon,
-}: FeatureCardProps) => {
+}: FeatureCardProps) {
   return (
-    <div
-      className="
-      bg-white
-      rounded-2xl
-      p-8
-      text-center
-      shadow-sm
-      border
-      border-gray-100
-      transition-all
-      duration-300
-      hover:-translate-y-2
-      hover:shadow-xl
-    "
-    >
-      <div
-        className="
-        w-16
-        h-16
-        rounded-full
-        bg-[#C19A6B]/10
-        flex
-        items-center
-        justify-center
-        mx-auto
-        mb-6
-      "
-      >
-        <Icon className="w-8 h-8 text-[#C19A6B]" />
-      </div>
-
-      <h3 className="text-xl font-bold text-[#1F2937] mb-4">
+    <article className="h-full bg-brand-ivory px-6 py-7 sm:px-7">
+      <Icon
+        aria-hidden="true"
+        className="h-6 w-6 text-[#8a6b42]"
+        strokeWidth={1.5}
+      />
+      <h3 className="mt-8 font-display text-2xl text-brand-charcoal">
         {title}
       </h3>
-
-      <p className="text-[#6B7280] leading-7">
-        {description}
-      </p>
-    </div>
+      <p className="mt-3 text-sm leading-6 text-[#655d53]">{description}</p>
+    </article>
   );
-};
-
-export default FeatureCard;
+}

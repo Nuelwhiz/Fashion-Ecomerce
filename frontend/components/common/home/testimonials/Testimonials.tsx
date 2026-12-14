@@ -7,50 +7,59 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-
+import MotionReveal from "@/components/common/home/MotionReveal";
 import TestimonialCard from "./TestimonialCard";
 import { testimonials } from "./testimonialData";
 
 export default function Testimonials() {
   return (
-    <section className="py-24 bg-[#FAF7F2]">
-      <div className="container mx-auto px-6">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <p className="uppercase tracking-[0.25em] text-[#C19A6B] font-semibold">
-            Testimonials
+    <section
+      aria-labelledby="testimonials-title"
+      className="bg-brand-ivory py-16 sm:py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <MotionReveal className="mx-auto mb-9 max-w-2xl text-center sm:mb-12">
+          <p className="text-xs font-medium uppercase tracking-[0.24em] text-[#7b6038]">
+            Kind words
           </p>
-
-          <h2 className="text-4xl font-bold text-[#1F2937] mt-3">
-            What Our Clients Say
+          <h2
+            id="testimonials-title"
+            className="mt-3 font-display text-4xl leading-tight text-brand-charcoal sm:text-5xl"
+          >
+            Worn with confidence
           </h2>
-
-          <p className="text-gray-600 mt-5 leading-8">
-            Every stitch tells a story of excellence. Hear from clients who
-            trusted EMIFEX Creations to craft timeless outfits for life's
-            biggest moments.
+          <p className="mt-4 text-sm leading-6 text-[#655d53] sm:text-base">
+            A few words from people who have made EMIFEX part of their story.
           </p>
-        </div>
+        </MotionReveal>
 
         <Carousel
-          opts={{
-            align: "start",
-            loop: true,
-          }}
+          aria-label="Customer testimonials"
+          opts={{ align: "start", loop: true }}
           className="w-full"
         >
           <CarouselContent>
             {testimonials.map((testimonial) => (
               <CarouselItem
                 key={testimonial.id}
-                className="md:basis-1/2 lg:basis-1/3"
+                className="md:basis-1/2 xl:basis-1/3"
               >
                 <TestimonialCard testimonial={testimonial} />
               </CarouselItem>
             ))}
           </CarouselContent>
-
-          <CarouselPrevious className="hidden md:flex md:left-0" />
-          <CarouselNext className="hidden md:flex md:right-0" />
+          <div className="mt-6 flex justify-end gap-2">
+            <CarouselPrevious
+              variant="outline"
+              aria-label="Previous testimonial"
+              className="static inset-auto m-0 h-10 w-10 translate-y-0 bg-white"
+            />
+            <CarouselNext
+              variant="outline"
+              aria-label="Next testimonial"
+              className="static inset-auto m-0 h-10 w-10 translate-y-0 bg-white"
+            />
+          </div>
         </Carousel>
       </div>
     </section>

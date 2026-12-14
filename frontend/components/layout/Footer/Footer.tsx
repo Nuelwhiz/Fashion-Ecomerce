@@ -1,169 +1,116 @@
-"use client";
-
 import Link from "next/link";
-import {
-  /* Facebook,
-  Instagram,
-  Twitter, */
-  Mail,
-  Phone,
-  MapPin,
-} from "lucide-react";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 
-import { FaFacebook, FaInstagram, FaXTwitter } from "react-icons/fa6";
+const shopLinks = [
+  { name: "Shop all", href: "/shop" },
+  { name: "New arrivals", href: "/new-arrivals" },
+  { name: "Best sellers", href: "/collections/best-sellers" },
+  { name: "Senator wears", href: "/collections/senator-wears" },
+  { name: "Native wears", href: "/collections/native-wears" },
+];
+
+const informationLinks = [
+  { name: "Our story", href: "/about" },
+  { name: "Custom tailoring", href: "/custom" },
+  { name: "Contact", href: "/contact" },
+  { name: "Privacy", href: "/privacy" },
+  { name: "Returns", href: "/returns" },
+];
 
 export default function Footer() {
-  const quickLinks = [
-    { name: "Home", href: "/" },
-    { name: "Shop", href: "/shop" },
-    { name: "About", href: "/about" },
-    { name: "Contact", href: "/contact" },
-  ];
-
-  const categories = [
-    { name: "Senator Wears", slug: "senator-wears" },
-    { name: "Native Wears", slug: "native-wears" },
-    { name: "Casual", slug: "casual" },
-    { name: "New Arrivals", slug: "new-arrivals" },
-  ];
-
   return (
-    <footer className="bg-[#111111] text-white">
-      {/* Gold Top Border */}
-      <div className="h-1 w-full bg-[#C19A6B]" />
-
-      <div className="mx-auto max-w-7xl px-6 py-20 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 xl:grid-cols-4">
-          {/* Brand */}
-          <div>
-            <h2 className="text-3xl font-bold tracking-wider">EMIFEX</h2>
-
-            <p className="mt-5 max-w-sm leading-7 text-gray-400">
-              We create premium bespoke fashion pieces that combine elegance,
-              confidence and timeless craftsmanship for every occasion.
+    <footer className="bg-brand-charcoal text-brand-ivory">
+      <div className="h-px bg-brand-champagne" />
+      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16 lg:px-10 lg:py-20">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.9fr_1.1fr] lg:gap-12">
+          <div className="sm:col-span-2 lg:col-span-1">
+            <Link
+              href="/"
+              className="inline-block text-2xl font-semibold tracking-[0.2em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-champagne"
+            >
+              EMIFEX
+            </Link>
+            <p className="mt-4 max-w-sm text-sm leading-6 text-brand-ivory/65">
+              Considered fashion, crafted with care. Made for the moments that
+              make you feel most like yourself.
             </p>
+            <Link
+              href="/collections"
+              className="mt-6 inline-flex min-h-10 items-center gap-2 text-sm font-medium text-brand-champagne transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-champagne"
+            >
+              Explore the collection
+              <ArrowUpRight aria-hidden="true" size={16} />
+            </Link>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h3 className="mb-6 text-lg font-semibold text-[#C19A6B]">
-              Quick Links
-            </h3>
-
-            <ul className="space-y-4">
-              {quickLinks.map((link) => (
-                <li key={link.name}>
+          <nav aria-label="Shop">
+            <h2 className="text-xs font-medium uppercase tracking-[0.2em] text-brand-champagne">
+              Shop
+            </h2>
+            <ul className="mt-5 space-y-3">
+              {shopLinks.map((link) => (
+                <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-gray-400 transition-colors duration-300 hover:text-[#C19A6B]"
+                    className="text-sm text-brand-ivory/70 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-champagne"
                   >
                     {link.name}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Categories */}
-          <div>
-            <h3 className="mb-6 text-lg font-semibold text-[#C19A6B]">
-              Categories
-            </h3>
-
-            <ul className="space-y-4 text-gray-400">
-              {categories.map((category) => (
-                <li key={category.slug}>
+          <nav aria-label="Information">
+            <h2 className="text-xs font-medium uppercase tracking-[0.2em] text-brand-champagne">
+              Information
+            </h2>
+            <ul className="mt-5 space-y-3">
+              {informationLinks.map((link) => (
+                <li key={link.href}>
                   <Link
-                    href={category.slug === "new-arrivals" ? "/new-arrivals" : `/collections/${category.slug}`}
-                    className="transition-colors duration-300 hover:text-[#C19A6B]"
+                    href={link.href}
+                    className="text-sm text-brand-ivory/70 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-champagne"
                   >
-                    {category.name}
+                    {link.name}
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/terms"
+                  className="text-sm text-brand-ivory/70 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-champagne"
+                >
+                  Terms of service
+                </Link>
+              </li>
             </ul>
-          </div>
+          </nav>
 
-          {/* Contact */}
           <div>
-            <h3 className="mb-6 text-lg font-semibold text-[#C19A6B]">
-              Contact Us
-            </h3>
-
-            <div className="space-y-5">
-              <div className="flex items-start gap-3">
-                <MapPin className="mt-1 h-5 w-5 text-[#C19A6B]" />
-                <span className="text-gray-400">Lagos, Nigeria</span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Phone className="h-5 w-5 text-[#C19A6B]" />
-                <span className="text-gray-400">+234 XXX XXX XXXX</span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Mail className="h-5 w-5 text-[#C19A6B]" />
-                <span className="text-gray-400">hello@emifex.com</span>
-              </div>
-
-              {/* Social Icons */}
-              <div className="flex gap-4 pt-6">
-                <Link
-                  href="#"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-700 transition-all duration-300 hover:border-[#C19A6B] hover:bg-[#C19A6B] hover:text-black"
-                >
-                  <FaFacebook className="h-5 w-5" />
-                </Link>
-
-                <Link
-                  href="#"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-700 transition-all duration-300 hover:border-[#C19A6B] hover:bg-[#C19A6B] hover:text-black"
-                >
-                  <FaInstagram className="h-5 w-5" />
-                </Link>
-
-                <Link
-                  href="#"
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-700 transition-all duration-300 hover:border-[#C19A6B] hover:bg-[#C19A6B] hover:text-black"
-                >
-                  <FaXTwitter className="h-5 w-5" />
-                </Link>
-              </div>
-            </div>
+            <h2 className="text-xs font-medium uppercase tracking-[0.2em] text-brand-champagne">
+              Visit or get in touch
+            </h2>
+            <p className="mt-5 flex items-center gap-3 text-sm text-brand-ivory/70">
+              <MapPin aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-champagne" />
+              Lagos, Nigeria
+            </p>
+            <a
+              href="mailto:hello@emifex.com"
+              className="mt-4 inline-flex min-h-10 items-center gap-3 text-sm text-brand-ivory/70 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-champagne"
+            >
+              <Mail aria-hidden="true" className="h-4 w-4 shrink-0 text-brand-champagne" />
+              hello@emifex.com
+            </a>
+            <p className="mt-4 text-xs leading-5 text-brand-ivory/45">
+              For appointments and custom enquiries, our team is happy to help.
+            </p>
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="my-10 border-t border-gray-800" />
-
-        {/* Bottom Footer */}
-        <div className="flex flex-col items-center justify-between gap-4 text-center text-sm text-gray-500 md:flex-row">
-          <p>
-            © {new Date().getFullYear()} EMIFEX Creations. All rights reserved.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-6">
-            <Link
-              href="/privacy"
-              className="hover:text-[#C19A6B] transition-colors"
-            >
-              Privacy Policy
-            </Link>
-
-            <Link
-              href="/terms"
-              className="hover:text-[#C19A6B] transition-colors"
-            >
-              Terms of Service
-            </Link>
-
-            <Link
-              href="/returns"
-              className="hover:text-[#C19A6B] transition-colors"
-            >
-              Returns
-            </Link>
-          </div>
+        <div className="mt-12 flex flex-col gap-3 border-t border-white/15 pt-5 text-xs text-brand-ivory/50 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} EMIFEX Creations. All rights reserved.</p>
+          <p>Designed with intention in Lagos.</p>
         </div>
       </div>
     </footer>

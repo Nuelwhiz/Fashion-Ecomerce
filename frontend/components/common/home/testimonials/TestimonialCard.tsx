@@ -1,53 +1,55 @@
-"use client";
-
-import Image from "next/image";
-import { Star, Quote } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Testimonial } from "./testimonialData";
+import { Quote, Star } from "lucide-react";
+import type { Testimonial } from "./testimonialData";
 
 interface Props {
   testimonial: Testimonial;
 }
 
 export default function TestimonialCard({ testimonial }: Props) {
+  const initials = testimonial.name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2);
+
   return (
-    <Card className="border-0 shadow-lg rounded-2xl bg-white transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl h-full">
-      <CardContent className="p-8 flex flex-col h-full">
-        <Quote className="w-10 h-10 text-[#C19A6B] mb-6" />
-
-        <p className="text-gray-600 leading-8 flex-1">
-          "{testimonial.review}"
-        </p>
-
-        <div className="flex mt-6 mb-6">
-          {Array.from({ length: testimonial.rating }).map((_, index) => (
-            <Star
-              key={index}
-              className="w-5 h-5 fill-[#C19A6B] text-[#C19A6B]"
-            />
-          ))}
-        </div>
-
-        <div className="flex items-center gap-4">
-          <Image
-            src={testimonial.image}
-            alt={testimonial.name}
-            width={60}
-            height={60}
-            className="rounded-full object-cover"
+    <figure className="flex h-full flex-col border border-[#ddd4c8] bg-white p-6 sm:p-8">
+      <Quote
+        aria-hidden="true"
+        className="h-7 w-7 text-[#8a6b42]"
+        strokeWidth={1.5}
+      />
+      <blockquote className="mt-6 flex-1 font-display text-xl leading-8 text-brand-charcoal sm:text-2xl">
+        &ldquo;{testimonial.review}&rdquo;
+      </blockquote>
+      <div
+        aria-label={`${testimonial.rating} out of 5 stars`}
+        className="mt-6 flex gap-1 text-[#8a6b42]"
+      >
+        {Array.from({ length: testimonial.rating }).map((_, index) => (
+          <Star
+            aria-hidden="true"
+            key={index}
+            className="h-4 w-4 fill-current"
           />
-
-          <div>
-            <h4 className="font-semibold text-lg text-[#1F2937]">
-              {testimonial.name}
-            </h4>
-
-            <p className="text-sm text-gray-500">
-              {testimonial.role}
-            </p>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
+        ))}
+      </div>
+      <figcaption className="mt-5 flex items-center gap-3 border-t border-[#eee8df] pt-5">
+        <span
+          aria-hidden="true"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-beige text-xs font-medium tracking-wide text-brand-charcoal"
+        >
+          {initials}
+        </span>
+        <span>
+          <span className="block text-sm font-medium text-brand-charcoal">
+            {testimonial.name}
+          </span>
+          <span className="mt-1 block text-xs text-[#655d53]">
+            {testimonial.role}
+          </span>
+        </span>
+      </figcaption>
+    </figure>
   );
 }
